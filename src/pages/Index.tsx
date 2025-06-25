@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, FileText, Zap, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Index = () => {
   const ecosystemItems = [
@@ -14,7 +15,8 @@ const Index = () => {
       icon: Bot,
       features: ["SharePoint Integration", "OneDrive Access", "Teams Connectivity", "Outlook Integration"],
       color: "bg-blue-50 border-blue-200",
-      iconColor: "text-blue-600"
+      iconColor: "text-blue-600",
+      route: "/copilot-studio"
     },
     {
       id: 2,
@@ -24,7 +26,8 @@ const Index = () => {
       icon: FileText,
       features: ["Invoice Approval", "Tax Form Data Entry", "Expense Receipt Validation", "Document Processing"],
       color: "bg-green-50 border-green-200",
-      iconColor: "text-green-600"
+      iconColor: "text-green-600",
+      route: "/form-processing"
     },
     {
       id: 3,
@@ -34,7 +37,8 @@ const Index = () => {
       icon: Zap,
       features: ["Centralized Access", "LLM Governance", "Automated Workflows", "Enterprise Security"],
       color: "bg-purple-50 border-purple-200",
-      iconColor: "text-purple-600"
+      iconColor: "text-purple-600",
+      route: "/ai-hub"
     },
     {
       id: 4,
@@ -44,7 +48,8 @@ const Index = () => {
       icon: Users,
       features: ["Power Apps Embedding", "Teams Integration", "Bot Blueprints", "Conversational AI"],
       color: "bg-orange-50 border-orange-200",
-      iconColor: "text-orange-600"
+      iconColor: "text-orange-600",
+      route: "/bot-integration"
     }
   ];
 
@@ -124,9 +129,11 @@ const Index = () => {
                     </div>
                   </div>
 
-                  <Button variant="outline" className="w-full mt-4 hover:bg-white/80">
-                    Learn More <ArrowRight size={16} className="ml-2" />
-                  </Button>
+                  <Link to={item.route}>
+                    <Button variant="outline" className="w-full mt-4 hover:bg-white/80">
+                      Explore Module <ArrowRight size={16} className="ml-2" />
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             );
